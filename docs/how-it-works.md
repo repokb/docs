@@ -205,7 +205,7 @@ The knowledge base is validated against two standards:
 
 ### CI Validation
 
-Compliance is enforced automatically in CI/CD via the [dzangolab/okf](https://github.com/dzangolab/okf) GitHub Actions:
+Compliance is enforced automatically in CI/CD via the [dzangolab/okf-actions](https://github.com/dzangolab/okf-actions) GitHub Actions:
 
 - **On every commit** to any branch: Local pre-commit hook validates pages
 - **On every pull request**: CI workflow runs full validation
