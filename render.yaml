@@ -1,8 +1,9 @@
 services:
-  - type: static
+  - type: web
     name: repokb-docs
     env: python
+    pythonVersion: 3.11
     region: oregon
     plan: free
     buildCommand: pip install -r requirements.txt && mkdocs build
-    staticPublishPath: ./site
+    startCommand: cd site && python -m http.server 8080
