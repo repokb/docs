@@ -262,7 +262,7 @@ Every page (except `index.md` and `raw/`) requires:
 ---
 type: <type>  # Required: page type
 id: <id>      # Required: unique identifier
-status: draft|stable  # Optional: review status
+status: draft|stable|deprecated  # Optional: review status
 verified: <name>      # Optional: who verified it
 stale_after: <date>   # Optional: when to review
 ---
@@ -272,6 +272,7 @@ stale_after: <date>   # Optional: when to review
 
 - **`draft`**: Inferred rather than verified (default)
 - **`stable`**: Reviewed and approved
+- **`deprecated`**: No longer accurate or relevant; kept for historical reference
 
 ### Verified Field
 
