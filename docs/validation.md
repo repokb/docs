@@ -350,7 +350,17 @@ Enable approval workflows during init:
 repokb init --okf-approve --owners "@alice @bob"
 ```
 
-You can also use `okf-status` from the same actions to manually verify or deprecate pages after their pull request was merged.
+### Manual Verification with okf-status
+
+The [okf-status](https://github.com/dzangolab/okf-actions/tree/main/status) workflow allows manual verification after merge:
+
+- **Verify pages**: Manually mark pages as `stable` after reviewing them in production
+- **Deprecate pages**: Change a page's status to `deprecated` after learning it's no longer accurate
+- **Reset to draft**: Change `stable` pages back to `draft` if they need review
+- **Records verification**: Each action records who ran it and when
+- **Manual trigger**: Run by hand as needed, unlike `okf-approve` which runs automatically on merge
+
+This is useful when you want to verify pages after they've been live for a while, or when you discover that documentation needs updating after merge.
 
 ## Deprecation
 
