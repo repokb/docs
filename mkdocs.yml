@@ -1,0 +1,37 @@
+site_name: repokb User Manual
+site_description: User manual for @dzangolab/repokb - CLI tool for managing project knowledge bases
+site_url: https://dzangolab.github.io/repokb-docs
+repo_url: https://github.com/dzangolab/repokb
+repo_name: dzangolab/repokb
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+  features:
+    - navigation.sections
+    - navigation.tabs
+    - content.code.copy
+
+docs_dir: docs
+site_dir: site
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Usage: usage.md
+  - Validation: validation.md
+  - Confidence: confidence.md
+  - Evaluations: evals.md
+
+markdown_extensions:
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tabbed
+  - pymdownx.tasklist
+  - toc:
+      permalink: true
+  - admonition
+  - codehilite
