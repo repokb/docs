@@ -348,9 +348,9 @@ The [dzangolab/okf-actions](https://github.com/dzangolab/okf-actions) provide au
 
 ### Installing Approval and Status Workflows
 
-Installing approval and status workflows is **optional**. You can enable them in two ways:
+Installing approval and status workflows is **optional**. You have three options:
 
-**Option 1: Using the `--okf-approve` flag**
+**Option 1: Enable with the `--okf-approve` flag**
 
 ```bash
 repokb init --okf-approve --owners "@alice @bob"
@@ -368,9 +368,19 @@ repokb init
 # Enter: @alice @bob
 ```
 
+**Option 3: Explicitly skip approval workflows**
+
+If you want to skip approval workflows during setup, use the `--no-okf-approve` flag:
+
+```bash
+repokb init --no-okf-approve
+```
+
+This will also skip the interactive prompt about approval workflows.
+
 **After repo initialization:**
 
-If you already initialized a knowledge base without these workflows, you can install them later by running `repokb init` again with either method above. This will add the workflows to an existing knowledge base without reinitializing it.
+If you already initialized a knowledge base without these workflows, you can install them later by running `repokb init` again with the `--okf-approve` option. This will add the workflows to an existing knowledge base without reinitializing it.
 
 ### Manual Verification with okf-status
 
