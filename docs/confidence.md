@@ -24,6 +24,7 @@ status: draft
 
 - **`draft`** (default): Inferred from code, not yet verified by a human
 - **`stable`**: Reviewed and approved by someone
+- **`deprecated`**: No longer accurate or relevant; kept for historical reference
 
 ### Verified Field
 
@@ -170,12 +171,13 @@ Loaded concepts:
 
 | Indicator | Meaning |
 |-----------|---------|
-| `stable` | Marked as reviewed and approved |
+| `deprecated` | No longer accurate or in use |
 | `draft` | AI-generated, not yet verified |
-| `verified <name>` | Verified by person or workflow |
+| `recent` | Verified within last 90 days |
+| `stable` | Marked as reviewed and approved |
 | `stale` | Past `stale_after` date |
 | `unverified` | Never reviewed by human |
-| `recent` | Verified within last 90 days |
+| `verified <name>` | Verified by person or workflow |
 
 ## Citation and Attribution
 
@@ -256,7 +258,7 @@ When a page becomes outdated, deprecate it rather than delete:
 type: guide
 id: old-approach
 deprecated_since: "2026-11-15"
-status: stable
+status: deprecated
 ---
 
 # Old Authentication Approach (Deprecated)
