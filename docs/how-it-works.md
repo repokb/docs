@@ -202,15 +202,18 @@ knowledge/
 ├── _log/              ← NOT indexed
 ├── _evals/            ← NOT indexed
 ├── raw/               ← NOT indexed
-└── .catalog.sqlite    ← SQLite database with full-text search
+└── .catalog.sqlite    ← SQLite database with section-level search
 ```
 
 The catalog stores:
 
 - **Page metadata**: Frontmatter fields (type, id, status, verified, etc.)
-- **Full-text indexes**: Content of each page and each section
-- **Cross-references**: Links between pages
+- **Section-based indexing**: Each `##` heading and its content are indexed separately for precise searching
+- **Full-text search**: Over page titles, descriptions, tags, and body content
+- **Cross-references**: Links between pages and sections
 - **Trust metadata**: Status, verification, freshness information
+
+This means when you search for a topic, results point not just to pages but to specific sections within them, allowing LLMs to find the exact information needed.
 
 ### Building & Maintaining the Catalog
 
