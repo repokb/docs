@@ -336,7 +336,9 @@ See also: [API Architecture](./architecture/api-design.md)
 
 ## Approval and Status Workflow
 
-The [dzangolab/okf-actions](https://github.com/dzangolab/okf-actions) `okf-approve` workflow automates approval and verification:
+The [dzangolab/okf-actions](https://github.com/dzangolab/okf-actions) provide automated approval and verification:
+
+### How Approval Works
 
 1. Pages start as `status: draft`
 2. When a pull request is merged, `okf-approve` runs automatically
@@ -344,11 +346,25 @@ The [dzangolab/okf-actions](https://github.com/dzangolab/okf-actions) `okf-appro
 4. The `verified` field records who approved it and when
 5. The workflow rebuilds the catalog to include verification metadata
 
-Enable approval workflows during init:
+### Installing Approval and Status Workflows
+
+The `--okf-approve` option installs **both** `okf-approve` and `okf-status` workflows.
+
+**During initial setup:**
 
 ```bash
 repokb init --okf-approve --owners "@alice @bob"
 ```
+
+**After repo initialization:**
+
+If you already initialized a knowledge base without these workflows, you can install them later by running `repokb init` again:
+
+```bash
+repokb init --okf-approve --owners "@alice @bob"
+```
+
+This will add the workflows to an existing knowledge base without reinitializing it.
 
 ### Manual Verification with okf-status
 
