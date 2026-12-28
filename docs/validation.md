@@ -336,18 +336,21 @@ See also: [API Architecture](./architecture/api-design.md)
 
 ## Approval and Status Workflow
 
-If using the okf-approve workflow:
+The [dzangolab/okf-actions](https://github.com/dzangolab/okf-actions) `okf-approve` workflow automates approval and verification:
 
 1. Pages start as `status: draft`
-2. When a pull request is merged, okf-approve runs
-3. If configured, it marks pages as `stable`
-4. The `verified` field records who approved it
+2. When a pull request is merged, `okf-approve` runs automatically
+3. If configured with reviewers, it marks pages as `stable`
+4. The `verified` field records who approved it and when
+5. The workflow rebuilds the catalog to include verification metadata
 
 Enable approval workflows during init:
 
 ```bash
 repokb init --okf-approve --owners "@alice @bob"
 ```
+
+You can also use `okf-status` from the same actions to manually verify or deprecate pages after their pull request was merged.
 
 ## Deprecation
 
