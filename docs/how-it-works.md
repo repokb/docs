@@ -26,7 +26,7 @@ The key insight is that LLMs reason better when they have access to well-structu
 
 ### OKF 0.3 Specification
 
-The knowledge base is structured according to the [Open Knowledge Format (OKF) 0.3](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md), which defines:
+The knowledge base is structured according to the [Open Knowledge Format (OKF) 0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md), which defines:
 
 - **Bundle structure**: A directory containing an `index.md` root and semantic sections
 - **Frontmatter**: YAML metadata on every page (except indexes and raw materials)
