@@ -34,13 +34,25 @@ pip install -r requirements.txt
 
 ### Development Server
 
-Serve the documentation locally with hot-reload:
+Serve the documentation locally with hot-reload. The port is configured via the `MKDOCS_PORT` environment variable (default: 8080):
+
+**Using the provided script** (recommended):
 
 ```bash
-mkdocs serve
+# Using default port 8080
+./serve.sh
+
+# Using a custom port
+MKDOCS_PORT=9000 ./serve.sh
 ```
 
-Visit `http://localhost:8000` in your browser.
+**Or use mkdocs directly**:
+
+```bash
+mkdocs serve --dev-addr localhost:8080
+```
+
+Visit the URL shown in the terminal output in your browser.
 
 ### Static Build
 
