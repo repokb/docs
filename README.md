@@ -32,6 +32,8 @@ pip install -r requirements.txt
 
 ## Building
 
+This site uses the [ReadTheDocs](https://www.mkdocs.org/user-guide/choosing-your-theme/#readthedocs) theme for mkdocs.
+
 ### Development Server
 
 Serve the documentation locally with hot-reload. The port is configured via the `MKDOCS_PORT` environment variable (default: 8080):
