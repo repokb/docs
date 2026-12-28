@@ -4,7 +4,7 @@ Welcome to the repokb user manual. This guide covers how to install, use, and ma
 
 ## What is repokb?
 
-**repokb** is a CLI tool that creates and manages a **knowledge base** in your project. It scaffolds a `knowledge/` directory in [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md) (OKF) v0.2, provides Claude Code skills for reading and writing to it, and integrates with your project's documentation workflow.
+**repokb** is a CLI tool that creates and manages an **LLM-wiki** in your project — a knowledge base designed to augment Large Language Models with project-specific information. It scaffolds a `knowledge/` directory in [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md) (OKF) v0.3 and [AI-XF](https://github.com/DavidROliverBA/ai-xf-format) v0.6 format, provides Claude Code skills for reading and writing to it, and integrates with your project's documentation workflow.
 
 ### Key Concepts
 
@@ -51,6 +51,7 @@ Wiki sections include: architecture, CI, components, conventions, domain, local 
 
 This manual is organized into the following sections:
 
+- **[How It Works](how-it-works.md)**: Understanding LLM-wikis, OKF/AI-XF specs, and the knowledge base architecture
 - **[Installation](installation.md)**: How to install repokb and initialize your knowledge base
 - **[Usage](usage.md)**: Guide to repokb commands and Claude Code skills
 - **[Validation](validation.md)**: Validating your knowledge base structure
@@ -69,4 +70,6 @@ For issues, questions, or contributions, visit the [repokb GitHub repository](ht
 
 ---
 
-**Ready to get started?** Head to the [Installation](installation.md) guide.
+**Want to understand what this is?** Start with [How It Works](how-it-works.md).
+
+**Ready to set it up?** Head to the [Installation](installation.md) guide.
