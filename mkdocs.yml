@@ -28,3 +28,6 @@ markdown_extensions:
       permalink: true
   - admonition
   - codehilite
+
+extra_javascript:
+  - js/external-links.js
