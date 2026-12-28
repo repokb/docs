@@ -38,6 +38,16 @@ If validation fails, the command exits with status 1 and displays errors.
 
 ## GitHub Actions Validation
 
+### dzangolab/okf-actions
+
+The [dzangolab/okf-actions](https://github.com/dzangolab/okf-actions) GitHub Actions provide automated validation and approval workflows:
+
+- **okf-validate**: Validates all pages against OKF/AI-XF standards on every PR and push to `main`
+- **okf-approve**: Marks pages as `stable` and records verification on merge
+- **okf-status**: Manual workflow to verify or deprecate pages after merge
+
+These are configured during `repokb init` and work alongside the catalog validation.
+
 ### kb-catalog Workflow
 
 The `.github/workflows/kb-catalog.yml` workflow:
@@ -51,10 +61,10 @@ This ensures the catalog is always committed alongside page changes.
 
 ### okf-validate Workflow
 
-Enable with `repokb init --okf-approve`. This workflow:
+This workflow (from dzangolab/okf-actions) is configured during `repokb init`. It:
 
-- Validates against [AI-XF](https://github.com/DavidROliverBA/ai-xf-format) 0.5 at conformance level 1
-- Checks OKF v0.2 compliance for indexes
+- Validates against [AI-XF](https://github.com/DavidROliverBA/ai-xf-format) 0.6 at conformance level 1
+- Checks OKF v0.3 compliance for indexes
 - Runs on every pull request and push to `main`
 
 **Validation rules** (in `.github/okf-validate.yml`):
@@ -63,10 +73,10 @@ Enable with `repokb init --okf-approve`. This workflow:
 rules:
   - paths: ["knowledge/**/index.md", "!knowledge/raw/**"]
     spec: okf
-    version: "0.2"
+    version: "0.3"
   - paths: [knowledge/**, "!knowledge/raw/**"]
     spec: ai-xf
-    version: "0.5"
+    version: "0.6"
 ```
 
 **What gets validated**:
