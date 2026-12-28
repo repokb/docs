@@ -12,12 +12,12 @@ site_dir: site
 
 nav:
   - Home: index.md
-  - How It Works: how-it-works.md
   - Installation: installation.md
   - Usage: usage.md
   - Validation: validation.md
   - Confidence: confidence.md
   - Evaluations: evals.md
+  - How It Works: how-it-works.md
 
 markdown_extensions:
   - pymdownx.highlight

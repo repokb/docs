@@ -187,6 +187,88 @@ This creates a **feedback loop**:
 - Quality is measured by evaluations
 - LLMs get better information with each cycle
 
+## SQLite Catalog & Indexing
+
+Fast searching is critical for LLM efficiency. The knowledge base is indexed into an **SQLite database** at `.catalog.sqlite` that enables instant lookups across the entire knowledge base.
+
+### How the Catalog Works
+
+The catalog indexes every page in the wiki and `_sources/` directories (excluding `raw/`, `_log/`, and `_evals/`):
+
+```
+knowledge/
+├── wiki/              ← Indexed
+├── _sources/          ← Indexed
+├── _log/              ← NOT indexed
+├── _evals/            ← NOT indexed
+├── raw/               ← NOT indexed
+└── .catalog.sqlite    ← SQLite database with full-text search
+```
+
+The catalog stores:
+
+- **Page metadata**: Frontmatter fields (type, id, status, verified, etc.)
+- **Full-text indexes**: Content of each page and each section
+- **Cross-references**: Links between pages
+- **Trust metadata**: Status, verification, freshness information
+
+### Building & Maintaining the Catalog
+
+The catalog is **automatically rebuilt** at key points:
+
+1. **On commit**: The `.githooks/pre-commit` hook rebuilds it from staged pages
+2. **On CI validation**: GitHub Actions verify the built catalog matches the pages
+3. **On merge**: Approval workflows rebuild it after recording verification
+4. **On demand**: Run `catalog.py` manually if needed
+
+```bash
+# Manual rebuild
+python3 .claude/skills/repokb/scripts/catalog.py knowledge
+```
+
+The catalog is **committed to git** alongside your pages, so it's always in sync and available to all clone/checkout operations.
+
+### Querying the Catalog
+
+LLMs use the catalog to find relevant pages efficiently:
+
+```bash
+# Full-text search
+python3 .claude/skills/repokb/scripts/catalog.py --search "retry timeout" knowledge
+
+# SQL queries directly
+sqlite3 knowledge/.catalog.sqlite "SELECT path, tier FROM search JOIN pages USING (path) WHERE search MATCH 'retry OR timeout' ORDER BY rank LIMIT 10"
+```
+
+The catalog supports:
+
+- **FTS5 full-text search**: Natural language queries
+- **Structured queries**: SQL access to metadata
+- **Ranked results**: Most relevant pages first
+- **Metadata filtering**: By type, status, verification level
+
+### Why SQLite?
+
+SQLite is chosen because:
+
+- **No server required**: Single file, embedded in the repo
+- **Fast FTS5**: Full-text search optimized for LLMs
+- **Git-friendly**: Binary file merges cleanly with `.gitattributes`
+- **Standard SQL**: Can query programmatically or with standard tools
+- **Portable**: Works everywhere Python runs
+- **Zero dependencies**: Built into Python's stdlib
+
+### Conflict Resolution
+
+When merging branches that both updated the catalog, git's union merge (configured in `.gitattributes`) combines both changes automatically. If conflicts occur:
+
+```bash
+# Rebuild cleanly from the merged pages
+python3 .claude/skills/repokb/scripts/catalog.py knowledge
+```
+
+This ensures the catalog is always accurate after any merge.
+
 ## Standards Compliance
 
 The knowledge base is validated against two standards:
