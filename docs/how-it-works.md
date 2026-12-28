@@ -203,6 +203,19 @@ The knowledge base is validated against two standards:
 - Conformance level 1 (Core)
 - Enables better LLM reasoning
 
+### CI Validation
+
+Compliance is enforced automatically in CI/CD via the [dzangolab/okf](https://github.com/dzangolab/okf) GitHub Actions:
+
+- **On every commit** to any branch: Local pre-commit hook validates pages
+- **On every pull request**: CI workflow runs full validation
+- **Before merge to main**: Compliance gates must pass
+- **On merge**: Approval workflows record verification metadata
+
+This ensures your knowledge base is always valid, even during active development.
+
+### Open Standards
+
 Both standards are open, vendor-neutral specifications. This means your knowledge base:
 
 - Won't be locked into one tool or vendor
