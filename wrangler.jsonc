@@ -1,0 +1,8 @@
+{
+  "name": "repokb-docs",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}
